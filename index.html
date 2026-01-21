@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+</head>
+<body>
+    <nav class="top-bar">
+        <div class="top-group">
+            <button id="btn-brush-mode" class="tool-btn">MODO BLOQUE: OFF</button>
+            <button id="btn-collage-mode" class="tool-btn">MODO COLLAGE: OFF</button>
+            <button id="btn-show-grid" class="tool-btn active">REJILLA: ON</button>
+        </div>
+
+        <div class="top-group">
+            <button id="btn-undo" class="tool-btn">⟲ Deshacer ( Ctrl Z)</button>
+            <button id="btn-redo" class="tool-btn">⟳ Rehacer ( Ctrl + Alt Z)</button>
+        </div>
+
+        <div class="top-group">
+            <button id="btn-delete-sel" class="tool-btn danger-btn">BORRAR</button>
+            <button id="btn-eraser-mode" class="tool-btn">GOMA: OFF</button>
+            <div class="ui-item">
+                <label>RADIO GOMA</label>
+                <input type="range" id="slider-eraser" min="10" max="150" value="50">
+            </div>
+        </div>
+
+        <div class="top-group">
+            <div class="ui-item"><label>BLOQUE</label><input type="color" id="color-brush" value="#111111"></div>
+            <div class="ui-item"><label>FONDO</label><input type="color" id="color-bg" value="#ffffff"></div>
+        </div>
+
+        <div class="top-status">
+            <span id="move-status" style="font-size: 9px; margin-right: 12px; font-weight: 800;">MODO EDICIÓN</span>
+            <span class="status-label">SEL: </span>
+            <span id="select-count-display">0</span>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h1 class="brand">Mosaic Mapper</h1>
+                <p class="version">Inspired by Anthony Gerace</p>
+            </header>
+            
+            <section class="tool-section">
+                <label class="section-title">RETÍCULA MODULAR</label>
+                <div class="control-block">
+                    <div class="label-row"><span>CELDA</span> <span id="grid-size-val" class="val-badge">55px</span></div>
+                    <input type="range" id="slider-grid" min="10" max="150" value="55" class="styled-slider">
+                </div>
+                <div class="control-block">
+                    <div class="label-row"><span>COLS: <b id="cols-val">11</b></span></div>
+                    <input type="range" id="slider-cols" min="1" max="40" value="11" class="styled-slider">
+                </div>
+                <div class="control-block">
+                    <div class="label-row"><span>FILAS: <b id="rows-val">11</b></span></div>
+                    <input type="range" id="slider-rows" min="1" max="40" value="11" class="styled-slider">
+                </div>
+            </section>
+            
+            <section class="tool-section">
+                <label class="section-title">BIBLIOTECA SUBIDAS</label>
+                <div id="gallery-photos" class="thumb-grid"></div>
+            </section>
+
+            <section class="tool-section">
+                <label class="section-title">HISTORIAL EXPORTACIONES</label>
+                <details class="library-details" open>
+                    <summary class="tool-btn full-w">VER EXPORTADOS ▼</summary>
+                    <div id="gallery-exports" class="thumb-grid"></div>
+                </details>
+            </section>
+
+            <section class="tool-section">
+                <label class="section-title">AÑADIR RECURSO</label>
+                <input type="file" id="image-upload" accept="image/*" class="full-w">
+            </section>
+
+            <footer class="sidebar-footer">
+                <button id="btn-clear" class="btn-main secondary">LIMPIAR LIENZO</button>
+                <button id="btn-export" class="btn-main primary">EXPORTAR PNG</button>
+            </footer>
+        </aside>
+
+        <section class="canvas-area">
+            <div id="canvas-container"></div>
+        </section>
+    </main>
+    <script src="sketch.js"></script>
+</body>
+</html>
